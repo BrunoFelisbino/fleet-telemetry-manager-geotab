@@ -33,7 +33,7 @@ assert.ok(read('mileage/index.html').includes('./filters.js?v=0.3.1'));
 assert.ok(read('mileage/filters.js').includes('selectedGroups')&&read('mileage/filters.js').includes('selectedVehicles'));
 assert.ok(read('mileage/index.html').includes('id="pdfBtn"'));
 assert.ok(read('mileage/index.html').includes('id="trendChart"'));
-assert.ok(read('mileage/index.html').includes('./pdf.js?v=0.3.2'));
+assert.ok(read('mileage/index.html').includes('./pdf.js?v=0.3.3'));
 assert.ok(read('incidents/app.js').includes('geotab.addin.fleetTelemetryManager'));
 assert.ok(read('incidents/index.html').includes('./app.js?v=0.4.2'));
 console.log('OK: manifesto, 7 módulos, scripts inline, assets relativos e namespace.');
