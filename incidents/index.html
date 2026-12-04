@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
 <title>Ocorrências e SLA · Fleet Telemetry Manager</title>
-<link rel="stylesheet" href="../assets/app.css?v=0.2.0">
-<link rel="stylesheet" href="./style.css?v=0.2.0">
-<script src="./model.js?v=0.2.0"></script>
-<script src="./storage.js?v=0.2.0"></script>
-<script defer src="./app.js?v=0.2.0"></script>
+<link rel="stylesheet" href="../assets/app.css?v=0.4.2">
+<link rel="stylesheet" href="./style.css?v=0.4.2">
+<script src="./model.js?v=0.4.2"></script>
+<script src="./storage.js?v=0.4.2"></script>
+<script defer src="./app.js?v=0.4.2"></script>
 </head>
 <body class="ftm-ui">
 <div id="app">
@@ -40,15 +40,16 @@
       <label>Veículo <select id="vehicleSelect" required><option value="">Escolha a operação primeiro</option></select></label>
       <div class="form-pair">
         <label>Natureza <select id="categorySelect" required>
-          <option value="velocidade">Excesso de velocidade</option><option value="rota">Desvio de rota</option><option value="marcha_lenta">Marcha lenta</option><option value="conducao">Condução de risco</option><option value="comunicacao">Falha de comunicação</option><option value="mecanica">Indício mecânico</option><option value="uso_nao_autorizado">Utilização não autorizada</option><option value="outros">Outra</option>
+          <option value="velocidade">Excesso de velocidade</option><option value="rota">Desvio de rota</option><option value="marcha_lenta">Marcha lenta</option><option value="conducao">Condução de risco</option><option value="comunicacao">Falha de comunicação</option><option value="mecanica">Indício mecânico</option><option value="uso_nao_autorizado">Utilização não autorizada</option><option value="outros">Outra</option><option value="possivel_colisao">Possível colisão</option><option value="colisao_media">Colisão média</option><option value="colisao_grave">Colisão grave</option>
         </select></label>
         <label>Criticidade <select id="severitySelect" required><option value="critica">Crítica</option><option value="alta">Alta</option><option value="media" selected>Média</option><option value="baixa">Baixa</option></select></label>
       </div>
       <label>Prazo de tratativa <input id="deadlineInput" type="datetime-local" required></label>
       <label>Responsável / área <input id="ownerInput" maxlength="120" placeholder="Ex.: Manutenção de Frota" required></label>
       <label>Descrição e contexto <textarea id="summaryInput" maxlength="900" rows="3" required placeholder="Descreva o alerta, a situação e a avaliação necessária."></textarea></label>
-      <label>Evento da Geotab (opcional) <select id="eventSelect"><option value="">Sem vinculação automática</option></select></label>
+      <label id="eventLabel">Evento da Geotab (opcional) <select id="eventSelect"><option value="">Sem vinculação automática</option></select></label>
       <button type="button" id="loadEventsBtn" disabled>Buscar eventos dos últimos 7 dias</button>
+      <section id="collisionHistory" class="collision-history" hidden aria-live="polite"></section>
       <button type="submit" class="primary" id="createBtn" disabled>Registrar ocorrência</button>
       <div class="hint">Cada abertura e cada mudança de status é registrada separadamente no AddInData. Não há exclusão ou edição silenciosa nesta versão.</div>
     </form>
