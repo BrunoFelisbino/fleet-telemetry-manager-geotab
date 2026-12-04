@@ -140,7 +140,7 @@ async function loadCollisionHistory(event,vehicleId){
   const result=await Promise.allSettled(queries);
   if(requestToken!==collisionHistoryToken)return;
   const trips=result[0].status==='fulfilled'&&Array.isArray(result[0].value)?result[0].value:[],vehicleEvents=result[1].status==='fulfilled'&&Array.isArray(result[1].value)?result[1].value:[],changes=result[2].status==='fulfilled'&&Array.isArray(result[2].value)?result[2].value:[],driverTrips=driverId&&result[3]&&result[3].status==='fulfilled'&&Array.isArray(result[3].value)?result[3].value:[];
-  const km=trips.reduce((sum,t)=>sum+(Number.isFinite(Number(t.distance))&&Number(t.distance)>=0?Number(t.distance):0),0),failed=result.filter(x=>x.status==='rejected').length;
+  const km=trips.reduce((sum,t)=>sum+(Number.isFinite(Number(t.distance))&&Number(t.distance)>=0?Number(t.distance)/1000:0),0),failed=result.filter(x=>x.status==='rejected').length;
   const truncated=result.slice(0,5).filter(x=>x.status==='fulfilled'&&Array.isArray(x.value)&&x.value.length>=1000).length;
   const unavailable=failed||truncated?'<p class="danger">'+(failed?failed+' fonte(s) não responderam. ':'')+(truncated?truncated+' consulta(s) atingiram o limite de 1.000 registros. ':'')+'O histórico está incompleto.</p>':'';
   const eventRows=vehicleEvents.slice().sort((a,b)=>Date.parse(b.activeFrom||0)-Date.parse(a.activeFrom||0)).slice(0,12).map(e=>'<li>'+esc(dateString(e.activeFrom))+' · '+esc(eventRuleName(e))+'</li>').join('')||'<li>Nenhum evento retornado para o veículo.</li>';
