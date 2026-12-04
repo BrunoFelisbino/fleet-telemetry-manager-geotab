@@ -36,6 +36,12 @@ Escopo da revisão: dashboard, Fleet Health Score, Fleet Exception 360, Ocorrên
 7. Validar responsividade (390px), teclado, modo impressão e bloqueio de pop-up para impressão.
 8. Revisar todas as mudanças do PR antes de eventual publicação. A branch não altera o Add-In já instalado por si só.
 
+## Add-In de Sinistros (v0.4.2)
+
+O menu Sinistros reutiliza a persistência autorizada de `AddInData`, mas apresenta uma tela dedicada. Ele lista ExceptionEvents do veículo cuja regra indique possível colisão, colisão média ou colisão grave; busca Trip, ExceptionEvent e DriverChange na janela de sete dias anterior ao evento; e busca também viagens e trocas do condutor quando há identificador.
+
+A classificação por nome é uma triagem e deve ser homologada com as regras habilitadas na base. Não se deve tratar possível colisão como colisão confirmada, nem inferir gravidade clínica, danos ou responsabilidade. A API não permite consultar ExceptionEvent por condutor; a lista de exceções é do veículo e os dados do condutor são viagens/trocas atribuídas. Falhas de permissões ou limites deixam o histórico explicitamente incompleto.
+
 Fontes: https://developers.geotab.com/myGeotab/addIns/developingAddIns/ ;
 https://developers.geotab.com/myGeotab/apiReference/objects/Trip/ ;
 https://developers.geotab.com/myGeotab/apiReference/objects/StatusData/ ;

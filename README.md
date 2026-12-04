@@ -1,5 +1,11 @@
 # Fleet Telemetry Manager (MyGeotab Add-In)
 
+## v0.4.2: Sinistros
+
+Adiciona o menu **Sinistros** como fluxo separado da Central de Ocorrências e SLA. A tela consulta ExceptionEvents do veículo nos últimos sete dias e identifica regras de possível colisão, colisão média (Enhanced Minor/Minor Collision) e colisão grave (Major/Enhanced Major Collision). Ao selecionar um evento, mostra o uso nos sete dias anteriores: viagens e KM oficiais de `Trip.distance`, eventos do veículo, trocas de condutor, viagens atribuídas ao condutor e, quando disponível, seu nome. O registro do sinistro é salvo no `AddInData` existente, com vínculo ao evento, condutor e regra.
+
+A gravidade inicial deriva do **nome da regra** e precisa ser confirmada pelo operador. A Geotab pode não ter regras de colisão habilitadas ou pode usar nomes personalizados; eventos sem regra reconhecida não são classificados como colisão. Histórico parcial é marcado quando alguma fonte falha. `ExceptionEvent` é consultado pelo veículo, pois a API não oferece filtro por condutor para essa entidade. O manifesto passa a ter sete itens, sem alterar a rota/cálculo do KM Rodado. Esta alteração no repositório não atualiza a configuração já instalada no MyGeotab nem publica a hospedagem por si só.
+
 ## Hotfix 0.4.1: navegação MyGeotab
 
 Corrigida a URL da folha de estilos compartilhada para endereço HTTPS absoluto na Vercel, evitando que o MyGeotab procure `/ui/fleet-refresh.css` em `my.geotab.com`. O Fleet Exception 360 passa a ignorar respostas assíncronas quando seus filtros já foram removidos da tela. Criados dicionários `pt-BR.json` para as cinco páginas revisadas, evitando erros 404 de tradução. O **mileage030 segue sem alterações de código ou rota**. Outros erros de Add-Ins de terceiros não são tratados por este projeto.
@@ -10,7 +16,7 @@ A versão 0.4.0 atualiza Dashboard, Fleet Health Score, Fleet Exception 360, Oco
 
 ## Recuperação da versão funcional 0.3.0 e ajustes visuais
 
-O código de cálculo, consultas, filtros múltiplos e PDF é preservado da versão funcional **0.3.0**. O manifesto de instalação **0.4.0** (`addin-config.json`) aponta para seis páginas HTTPS independentes em `ftmbrunog2026.vercel.app`, com cabeçalhos CORS configurados. Instalação **somente com o JSON** no Add-In existente, sem importar HTML/JS na aba Files. A configuração `addin-config.preview.json` usa `ftmbrunog2026teste.vercel.app` para testes.
+O código de cálculo, consultas, filtros múltiplos e PDF é preservado da versão funcional **0.3.0**. O manifesto de instalação `addin-config.json` aponta para sete itens HTTPS em `ftmbrunog2026.vercel.app`, com cabeçalhos CORS configurados. A configuração `addin-config.preview.json` usa `ftmbrunog2026teste.vercel.app` para testes.
 
 Na tela **Quilometragem da Frota**, o gráfico de evolução usa uma linha SVG de alto contraste, com grade, datas, área discreta e **valores de KM ao clicar em um ponto** (Enter ou espaço pelo teclado). O card **KM por grupo operacional** tem um **segundo filtro por clique**: depois de selecionar três frotas no filtro superior e realizar a consulta, escolha um dos chips para mostrar somente aquela frota no card, na tabela, no contador de KM e no CSV de grupos, sem somar os dados das outras. Os outros grupos permanecem selecionados para alternar o foco instantaneamente, sem novas chamadas à Geotab. O botão «Todas as frotas» restaura a visão agregada. Se um veículo pertence a mais de uma das frotas, ele é contabilizado **uma única vez no grupo em foco**; a visão agregada mantém o bucket exclusivo «Múltiplos grupos selecionados» para não duplicar o total geral. O filtro secundário não altera os KPIs globais nem o PDF, que permanecem referentes ao filtro principal.
 

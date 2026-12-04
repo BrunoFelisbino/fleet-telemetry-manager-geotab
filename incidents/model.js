@@ -12,7 +12,7 @@ const TRANSITIONS=Object.freeze({
   reaberta:['em_analise','encaminhada']
 });
 const SEVERITIES=['critica','alta','media','baixa'];
-const CATEGORIES=['velocidade','rota','marcha_lenta','conducao','comunicacao','mecanica','uso_nao_autorizado','outros'];
+const CATEGORIES=['velocidade','rota','marcha_lenta','conducao','comunicacao','mecanica','uso_nao_autorizado','outros','possivel_colisao','colisao_media','colisao_grave'];
 const CLOSED=['concluida','justificada'];
 const MS_DAY=86400000;
 function isValidDate(s){return typeof s==='string'&&s.length>=10&&Number.isFinite(Date.parse(s));}

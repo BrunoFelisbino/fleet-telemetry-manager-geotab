@@ -9,6 +9,7 @@ const pages=[
   'health/health030.html','health/index.html',
   'exceptions/exceptions030.html','exceptions/index.html',
   'incidents/incidents030.html','incidents/index.html',
+  'incidents/sinistros.html',
   'trips/trips030.html','trips/index.html'
 ];
 assert.ok(existsSync('ui/fleet-refresh.css'),'Tema compartilhado ausente');
@@ -39,8 +40,10 @@ for(const dir of ['translations','incidents/translations','exceptions/translatio
 }
 assert.ok(!read('mileage/index.html').includes('fleet-refresh.css'),'KM Rodado não pode carregar novo tema');
 assert.ok(!read('addin-config.json').includes('fleet-refresh.css'),'Manifesto original deve permanecer sem alterações');
-assert.equal(JSON.parse(read('addin-config.json')).version,'0.4.1','A versão de produção deve ser 0.4.0');
-assert.equal(JSON.parse(read('addin-config.preview.json')).version,'0.4.1','A versão de prévia deve ser 0.4.0');
+assert.equal(JSON.parse(read('addin-config.json')).version,'0.4.2','A versão de produção deve ser 0.4.2');
+assert.equal(JSON.parse(read('addin-config.preview.json')).version,'0.4.2','A versão de prévia deve ser 0.4.2');
+assert.equal(JSON.parse(read('addin-config.json')).items.length,7,'O manifesto deve ter seis Add-Ins revisados e o módulo de sinistros.');
+assert.ok(JSON.parse(read('addin-config.json')).items.some(item=>item.url.endsWith('/incidents/sinistros.html')),'Menu Sinistros ausente do manifesto.');
 assert.equal(JSON.parse(read('addin-config.v030-hosted.json')).version,'0.3.1','A recuperação v0.3.1 deve permanecer disponível');
 const trip=read('trips/trips030.html');
 assert.ok(trip.includes('Promise.allSettled'),'Trip deve distinguir falhas de fontes');
@@ -56,4 +59,4 @@ assert.ok(health.includes('Sem registros de StatusData ou FaultData'),'Health re
 assert.ok(health.includes('Com StatusData 7d'),'Health precisa mostrar cobertura diagnóstica');
 assert.ok(read('incidents/app.js').includes("if(!groupId()){"),'Incidents deve limpar operação quando grupo desmarcado');
 assert.ok(read('assets/app.js').includes("partial?'warn':'ok'"),'Dashboard deve rotular consultas parciais');
-console.log('OK: cinco Add-Ins revisados; scripts compilam; mileage030 isolado.');
+console.log('OK: seis Add-Ins revisados; scripts compilam; mileage030 isolado.');

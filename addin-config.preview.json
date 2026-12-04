@@ -1,7 +1,7 @@
 {
   "name": "fleetTelemetryManager",
   "supportEmail": "poze1988@gmail.com",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "items": [
     {
       "url": "https://ftmbrunog2026teste.vercel.app/dashboard030.html",
@@ -29,6 +29,16 @@
       "menuName": {
         "en": "Incidents & SLA",
         "pt-BR": "Ocorrências e SLA"
+      },
+      "svgIcon": "https://ftmbrunog2026teste.vercel.app/icon.svg",
+      "category": "AddIns"
+    },
+    {
+      "url": "https://ftmbrunog2026teste.vercel.app/incidents/sinistros.html",
+      "path": "ActivityLink/",
+      "menuName": {
+        "en": "Fleet Collision Claims",
+        "pt-BR": "Sinistros"
       },
       "svgIcon": "https://ftmbrunog2026teste.vercel.app/icon.svg",
       "category": "AddIns"
